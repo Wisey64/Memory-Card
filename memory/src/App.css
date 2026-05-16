@@ -8,22 +8,38 @@
 }
 
 body {
-  background: #f4fced;
   min-height: 100vh;
 }
 
 .cardscontainer {
   min-height: 100vh;
   padding: 32px 24px 48px;
-  background:
-    radial-gradient(ellipse 80% 50% at 50% 0%, #64c2ec30 0%, transparent 60%),
-    radial-gradient(ellipse 60% 40% at 90% 100%, #52d05325 0%, transparent 60%),
-    #f4fced;
+
+  /* same background image on the game board too */
+  background-image: url('/background.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
   max-width: 900px;
   margin: 0 auto;
+
+  /* no max-width clipping on the bg */
+  position: relative;
+}
+
+/* full-bleed bg behind the grid */
+.cardscontainer::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url('/background.png');
+  background-size: cover;
+  background-position: center;
+  z-index: -1;
 }
 
 /* Score spans full width */
