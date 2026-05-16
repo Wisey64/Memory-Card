@@ -1,13 +1,15 @@
 import React from "react";
+import "./card.css";
 
-
-function Card({name, imgurl, id, onClick}){
-    return (
+function Card({ name, imgurl, id, onClick }) {
+  return (
     <div className="card" onClick={() => onClick(id)}>
-        <img src={imgurl} alt="" className="cardimg" />
+      <div className="card-inner">
+        <img src={imgurl} alt={name} className="cardimg" />
         <p className="imgname">{name}</p>
+      </div>
     </div>
-    )
+  );
 }
 
-export default Card
+export default Card;

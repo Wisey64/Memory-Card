@@ -1,77 +1,93 @@
-import { useState } from 'react'
-import { useEffect } from 'react'
-import './App.css'
+import { useState, useEffect } from 'react';
+import './App.css';
 import Card from './card';
 import Score from './score';
+import StartScreen from './StartScreen';
+import WinModal from './WinModal';
 
 function App() {
-
-  const [cards,setCards] = useState([])
-  const [clickedCards,setClicked] = useState([])
-  const [score,setScore] = useState(0)
-  const [bestscore,setBestScore] = useState(0)
-
-  function handleClick(id){
-    if(clickedCards.includes(id)) {
-      //reset the game
-      setScore(0)
+  const [cards, setCards] = useState([]);
+  const [clickedCards, setClicked] = useState([]);
+  const [score, setScore] = useState(0);
+  const [bestscore, setBestScore] = useState(0);
+  const [gameStarted, setGameStarted] = useState(false);
+  const [hasWon, setHasWon] = useState(false);
+  function handleClick(id) {
+    if (clickedCards.includes(id)) {
+      // reset on repeat click
+      setScore(0);
       setClicked([]);
-      return
-    } 
-    
+      return;
+    }
+
     const newScore = score + 1;
+    const newClicked = [...clickedCards, id];
 
     setScore(newScore);
-    setClicked(prev => [...prev, id]);
-    shuffleCards()
+    setClicked(newClicked);
+    shuffleCards();
 
     if (newScore > bestscore) {
       setBestScore(newScore);
     }
 
-
+    // win condition: all 9 cards clicked
+    if (newClicked.length === cards.length && cards.length > 0) {
+      setHasWon(true);
+    }
   }
 
   function shuffleCards() {
-  const shuffled = [...cards];
+    setCards(prev => {
+      const shuffled = [...prev];
+      shuffled.sort(() => Math.random() - 0.5);
+      return shuffled;
+    });
+  }
 
-  shuffled.sort(() => Math.random() - 0.5);
-
-  setCards(shuffled);
-}
-  
+  function restartGame() {
+    setScore(0);
+    setClicked([]);
+    setHasWon(false);
+    shuffleCards();
+  }
 
   useEffect(() => {
     async function fetchimg() {
       const response = await fetch(
-        `https://api.giphy.com/v1/gifs/search?api_key=Uv4F3G73c0fesC7JAizlESs07TAw946M&q=adventuretime&limit=9`)
-
-        const data = await response.json()
-
-        const gifs = data.data.map((gif) => ({
-      id: gif.id,
-      name: gif.title,
-      image: gif.images.downsized.url
+        `https://api.giphy.com/v1/gifs/search?api_key=Uv4F3G73c0fesC7JAizlESs07TAw946M&q=adventuretime&limit=9`
+      );
+      const data = await response.json();
+      const gifs = data.data.map((gif) => ({
+        id: gif.id,
+        name: gif.title,
+        image: gif.images.downsized.url,
+      }));
       
-    }));
-
-    setCards(gifs)
-
+      setCards(gifs);
     }
-
+    
     fetchimg();
-  }, [] ); 
+  }, []);
 
-  console.log(cards)
-  
+  if (!gameStarted) {
+    return <StartScreen onStart={() => setGameStarted(true)} />;
+  }
+
   return (
-      <div className='cardscontainer'>
-        <Score score={score} bestscore={bestscore} ></Score>
-          {cards.map(card => <Card name={card.name}
-          imgurl={card.image} key={card.id} id={card.id}
-          onClick={handleClick}  ></Card>)}
-      </div>
-      ) 
+    <div className="cardscontainer">
+      <Score score={score} bestscore={bestscore} />
+      {cards.map((card) => (
+        <Card
+          name={card.name}
+          imgurl={card.image}
+          key={card.id}
+          id={card.id}
+          onClick={handleClick}
+        />
+      ))}
+      {hasWon && <WinModal onRestart={restartGame} />}
+    </div>
+  );
 }
-
-export default App
+export default App;

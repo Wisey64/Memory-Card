@@ -1,0 +1,111 @@
+/* ── WinModal.css ── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(22, 29, 21, 0.55);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: overlayIn 0.25s ease both;
+}
+
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.modal-card {
+  background: linear-gradient(160deg, #ffffff 0%, #eef6e7 100%);
+  border-radius: 2.5rem;
+  padding: 48px 40px 40px;
+  text-align: center;
+  box-shadow:
+    0 0 0 3px #52d053,
+    0 0 32px rgba(82, 208, 83, 0.35),
+    0 24px 64px rgba(0, 110, 22, 0.2);
+  max-width: 380px;
+  width: 90%;
+  position: relative;
+  animation: cardPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: 0.1s;
+  overflow: hidden;
+}
+
+@keyframes cardPop {
+  from { opacity: 0; transform: scale(0.7) translateY(32px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* confetti row */
+.modal-confetti {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  font-size: 28px;
+  margin-bottom: 16px;
+  animation: bounce 1s ease infinite alternate;
+}
+
+@keyframes bounce {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-6px); }
+}
+
+.modal-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 48px;
+  font-weight: 800;
+  color: #006e16;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin: 0 0 12px;
+  text-shadow: 0 4px 12px rgba(0, 110, 22, 0.25);
+}
+
+.modal-subtitle {
+  font-family: 'Rubik', sans-serif;
+  font-size: 16px;
+  color: #3e4a3b;
+  margin: 0 0 32px;
+  line-height: 1.6;
+}
+
+.modal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 40px;
+  border: none;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #fecf00 0%, #eec200 100%);
+  box-shadow: 0 6px 0 #725c00, 0 12px 24px rgba(114, 92, 0, 0.3);
+  cursor: pointer;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: #231b00;
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.15s ease;
+}
+
+.modal-btn:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 9px 0 #725c00, 0 18px 32px rgba(114, 92, 0, 0.35);
+}
+
+.modal-btn:active {
+  transform: translateY(3px) scale(0.96);
+  box-shadow: 0 3px 0 #725c00, 0 6px 12px rgba(114, 92, 0, 0.25);
+}
+
+.modal-btn-icon {
+  font-size: 22px;
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.modal-btn:hover .modal-btn-icon {
+  transform: rotate(-45deg);
+}
