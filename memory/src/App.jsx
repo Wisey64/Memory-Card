@@ -23,11 +23,22 @@ function App() {
 
     setScore(newScore);
     setClicked(prev => [...prev, id]);
+    shuffleCards()
 
     if (newScore > bestscore) {
       setBestScore(newScore);
     }
+
+
   }
+
+  function shuffleCards() {
+  const shuffled = [...cards];
+
+  shuffled.sort(() => Math.random() - 0.5);
+
+  setCards(shuffled);
+}
   
 
   useEffect(() => {
