@@ -2,20 +2,30 @@ import { useState } from 'react'
 import { useEffect } from 'react'
 import './App.css'
 import Card from './card';
-import score from './score';
+import Score from './score';
 
 function App() {
 
   const [cards,setCards] = useState([])
-  const [clickedcards,setClicked] = useState([])
+  const [clickedCards,setClicked] = useState([])
+  const [score,setScore] = useState(0)
+  const [bestscore,setBestScore] = useState(0)
 
   function handleClick(id){
-    if(clickedcards.includes(id)) {
+    if(clickedCards.includes(id)) {
       //reset the game
-      setClicked([])
-    } else {
-      // add id 
-      setClicked([...clickedcards,id])
+      setScore(0)
+      setClicked([]);
+      return
+    } 
+    
+    const newScore = score + 1;
+
+    setScore(newScore);
+    setClicked(prev => [...prev, id]);
+
+    if (newScore > bestscore) {
+      setBestScore(newScore);
     }
   }
   
@@ -45,6 +55,7 @@ function App() {
   
   return (
       <div className='cardscontainer'>
+        <Score score={score} bestscore={bestscore} ></Score>
           {cards.map(card => <Card name={card.name}
           imgurl={card.image} key={card.id} id={card.id}
           onClick={handleClick}  ></Card>)}

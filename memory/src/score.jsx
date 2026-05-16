@@ -1,7 +1,7 @@
 import React from "react";
 
 
-function score({score, bestscore}){
+function Score({score, bestscore}){
     return(
         <div className="scorediv">
             <h2 className="score">Score:{score}</h2>
@@ -10,4 +10,4 @@ function score({score, bestscore}){
     )
 }
 
-export default score
+export default Score
