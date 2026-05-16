@@ -16,7 +16,7 @@ function StartScreen({ onStart }) {
 
       <div className="start-content">
         <div className="title-block">
-          <p className="start-eyebrow">Land of Ooo presents</p>
+          
           <h1 className="start-title">
             Adventure Time
             <br />
@@ -25,7 +25,7 @@ function StartScreen({ onStart }) {
         </div>
 
         <p className="start-subtitle">
-          Click every character once.&nbsp; Don't repeat.
+          Click every image once.&nbsp; Don't repeat.
         </p>
 
         <button className="start-btn" onClick={onStart}>
@@ -34,8 +34,7 @@ function StartScreen({ onStart }) {
         </button>
 
         <div className="start-chips">
-          <span className="chip chip-blue">9 Characters</span>
-          <span className="chip chip-gold">Beat your best score</span>
+          
         </div>
       </div>
     </div>

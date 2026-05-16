@@ -12,6 +12,7 @@ function App() {
   const [bestscore, setBestScore] = useState(0);
   const [gameStarted, setGameStarted] = useState(false);
   const [hasWon, setHasWon] = useState(false);
+  
   function handleClick(id) {
     if (clickedCards.includes(id)) {
       // reset on repeat click
@@ -65,8 +66,9 @@ function App() {
       }));
       
       setCards(gifs);
+      
     }
-    
+     console.log(cards)
     fetchimg();
   }, []);
 
@@ -89,5 +91,8 @@ function App() {
       {hasWon && <WinModal onRestart={restartGame} />}
     </div>
   );
+
+
+  
 }
 export default App;
