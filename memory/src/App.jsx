@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useEffect } from 'react'
 import './App.css'
 import Card from './card';
+import score from './score';
 
 function App() {
 
