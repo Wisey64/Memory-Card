@@ -6,6 +6,17 @@ import Card from './card';
 function App() {
 
   const [cards,setCards] = useState([])
+  const [clickedcards,setClicked] = useState([])
+
+  function handleClick(id){
+    if(clickedcards.includes(id)) {
+      //reset the game
+      setClicked([])
+    } else {
+      // add id 
+      setClicked([...clickedcards,id])
+    }
+  }
   
 
   useEffect(() => {
@@ -19,6 +30,7 @@ function App() {
       id: gif.id,
       name: gif.title,
       image: gif.images.downsized.url
+      
     }));
 
     setCards(gifs)
@@ -31,9 +43,10 @@ function App() {
   console.log(cards)
   
   return (
-      <div>
+      <div className='cardscontainer'>
           {cards.map(card => <Card name={card.name}
-          imgurl={card.image} key={card.id} ></Card>)}
+          imgurl={card.image} key={card.id} id={card.id}
+          onClick={handleClick}  ></Card>)}
       </div>
       ) 
 }
